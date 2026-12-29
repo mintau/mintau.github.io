@@ -3,7 +3,7 @@
 个人技术博客。Hugo 静态站，部署在 GitHub Pages。
 
 - 仓库：`github.com/mintau/mintau.github.io`（public）
-- 线上：`https://mintau.github.io/`（自定义域名 `blog.opkool.top` 待绑定）
+- 线上：`https://blog.opkool.top/`（备用 `https://mintau.github.io/`）
 - 部署方式：GitHub Pages 从 `main` 分支 **`/docs` 目录** 发布（不用 GitHub Actions）
 
 ## 为什么是 docs 目录而不是 Actions
@@ -80,13 +80,23 @@ git push
 - gh 已授权（scopes：`gist` `read:org` `repo`），token 8 小时过期但自动刷新，refresh 有效期约 6 个月
 - git 凭据走 gh：`gh auth setup-git` 已写入全局配置（`credential.https://github.com.helper`），所以 `git push` 不会再弹 Git Credential Manager
 
-## 待办：绑定 blog.opkool.top
+## 自定义域名（已绑定，2026-12-29）
 
-1. DNSPod 把 `blog` 的 A 记录（现指 `113.73.74.180`）改成 CNAME → `mintau.github.io`
-2. 复制 `static/CNAME`，内容 `blog.opkool.top`
-3. `hugo.toml` 的 `baseURL` 改回 `https://blog.opkool.top/`
-4. 重建、提交、推送
-5. GitHub 仓库 Settings → Pages → Custom domain 填 `blog.opkool.top`，等证书签发
+`https://blog.opkool.top/` 已上线：DNS CNAME + 仓库 CNAME 文件 + `baseURL` + Pages custom domain + 证书全部打通。
+
+- DNS：DNSPod（`dnsapi.cn` 旧版 API）记录 `blog` / `CNAME` / `mintau.github.io` / TTL 600，`record_id=2504450693`
+- 凭证：Bitwarden 条目「腾讯云api域名解析秘钥」，`login_token` 格式 `ID,Token`（勿写进任何文档或截图）
+- 注意 opkool.top 有 `*` 通配 A 记录指向家宽公网 IP，所以 `blog` 这条 CNAME 是"定点覆盖"；家里的机器访问 `blog.opkool.top` 会被 NAT 回流解析到 `192.168.1.1` 并返回 OpenWrt 自签证书，**在家测会误判成"没配好"，必须换外部网络验证**
+
+### 换域名或重绑时照这个顺序做
+
+1. DNSPod 加 `blog` CNAME → `mintau.github.io`
+2. `static/CNAME` 内容换成新域名
+3. `hugo.toml` 的 `baseURL` 换新域名
+4. 重建、提交、推送（`docs/` 必须一起提交）
+5. `gh api -X PUT repos/mintau/mintau.github.io/pages -f cname="新域名" -F https_enforced=true`
+6. 轮询 `gh api repos/mintau/mintau.github.io/pages --jq .https_certificate.state`，等到 `approved`（约 2–5 分钟）
+7. 外部网络验证：`curl -I https://blog.opkool.top/`，200 且证书校验通过即收工
 
 ## 红线（本站与公众号一致）
 
