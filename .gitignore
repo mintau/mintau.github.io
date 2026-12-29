@@ -1,0 +1,19 @@
+# 构建产物
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 本地工具（gh 可执行文件等，勿入库）
+_tools/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本地临时
+*.log

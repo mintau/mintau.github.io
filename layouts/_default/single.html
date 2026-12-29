@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span class="dot">·</span>
+      <span>{{ .ReadingTime }} 分钟</span>
+      {{ with .Params.tags }}
+        <span class="dot">·</span>
+        <span class="tags">{{ range . }}<a class="tag" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</span>
+      {{ end }}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  <nav class="post-nav">
+    {{ with .PrevInSection }}<a class="pn prev" href="{{ .RelPermalink }}"><span class="dim">上一篇</span>{{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a class="pn next" href="{{ .RelPermalink }}"><span class="dim">下一篇</span>{{ .Title }}</a>{{ end }}
+  </nav>
+
+  <p class="post-foot dim">写于 {{ .Date.Format "2006-01-02" }}　·　{{ site.Title }}</p>
+</article>
+{{ end }}

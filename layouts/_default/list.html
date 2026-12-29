@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="list">
+  <h1 class="list-head">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ $items := .Pages }}
+  {{ if $items }}
+    {{ range $items.ByDate.Reverse }}
+      {{ partial "post-item.html" . }}
+    {{ end }}
+  {{ else }}
+    <p class="dim">这里还没东西。</p>
+  {{ end }}
+</section>
+{{ end }}

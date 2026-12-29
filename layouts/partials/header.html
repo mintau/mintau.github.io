@@ -1,0 +1,14 @@
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="{{ "/" | relURL }}">
+      <span class="brand-name">{{ site.Title }}</span>
+      <span class="brand-sub">{{ site.Params.subtitle }}</span>
+    </a>
+    <nav class="nav">
+      <a href="{{ "/posts/" | relURL }}">文章</a>
+      <a href="{{ "/tags/" | relURL }}">标签</a>
+      <a href="{{ "/about/" | relURL }}">关于</a>
+      <a href="{{ "/index.xml" | relURL }}" class="nav-rss">RSS</a>
+    </nav>
+  </div>
+</header>

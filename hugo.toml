@@ -1,0 +1,52 @@
+baseURL = "https://blog.opkool.top/"
+defaultContentLanguage = "zh-cn"
+title = "南烛沉舟"
+enableRobotsTXT = true
+enableGitInfo = false
+disqusShortname = ""
+
+# 分页
+[pagination]
+  pagerSize = 10
+
+[params]
+  subtitle = "一个人的机房"
+  description = "一台二手服务器，37 个服务，和一个普通人的自托管日常。写怎么装、怎么坏、怎么修。"
+  author = "南烛沉舟"
+  since = 2026
+  # 与公众号统一的强调色
+  accent = "#a8432a"
+  # 首页一句话
+  tagline = "硬件 455 块，一个月电费 781 块。账都在这儿。"
+  # 各平台入口（留空则不显示）
+  github = ""
+  rss = true
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    noClasses = true
+    lineNos = false
+    tabWidth = 2
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+
+[taxonomies]
+  tag = "tags"
+
+[services]
+  [services.rss]
+    limit = 20
+
+[privacy]
+  [privacy.googleAnalytics]
+    disable = true
