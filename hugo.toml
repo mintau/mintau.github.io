@@ -1,4 +1,5 @@
-baseURL = "https://blog.opkool.top/"
+baseURL = "https://mintau.github.io/"
+publishDir = "docs"
 defaultContentLanguage = "zh-cn"
 title = "南烛沉舟"
 enableRobotsTXT = true
